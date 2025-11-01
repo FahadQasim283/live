@@ -18,14 +18,17 @@ class MainTabScreen extends StatefulWidget {
 }
 
 class _MainTabScreenState extends State<MainTabScreen> {
+  // Only 4 tabs in bottom nav (Home, Favorites, Chat, Profile)
+  // Live screen is accessed via FAB
   static const List<String> _routes = [
     RouteNames.home,
     RouteNames.favorites,
-    RouteNames.live,
     RouteNames.chat,
     RouteNames.profile,
   ];
+
   int _selectedIndex = 0;
+
   void _onTap(int index) {
     if (index < 0 || index >= _routes.length) return;
     final path = _routes[index];
@@ -43,12 +46,13 @@ class _MainTabScreenState extends State<MainTabScreen> {
       activeIndex = 0;
     } else if (child is FavoritesScreen) {
       activeIndex = 1;
-    } else if (child is LiveScreen) {
-      activeIndex = 2;
     } else if (child is ChatScreen) {
-      activeIndex = 3;
+      activeIndex = 2;
     } else if (child is ProfileScreen) {
-      activeIndex = 4;
+      activeIndex = 3;
+    } else if (child is LiveScreen) {
+      // Live screen doesn't highlight any tab
+      activeIndex = -1;
     }
 
     return Scaffold(
@@ -57,17 +61,19 @@ class _MainTabScreenState extends State<MainTabScreen> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.surface,
         elevation: 0,
-        shape: CircleBorder(),
-        onPressed: () {},
-        child: Center(child: Icon(Icons.videocam_outlined, size: 50, color: AppColors.cyan)),
-        //params
+        shape: const CircleBorder(),
+        onPressed: () {
+          // Navigate to Live screen
+          GoRouter.of(context).go(RouteNames.live);
+        },
+        child: const Center(child: Icon(Icons.videocam_outlined, size: 50, color: AppColors.cyan)),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: SafeArea(
         top: false,
         child: AnimatedBottomNavigationBar(
-          activeIndex: activeIndex,
-          icons: [
+          activeIndex: activeIndex == -1 ? 0 : activeIndex, // Default to home if on live screen
+          icons: const [
             Icons.home,
             Icons.favorite_border,
             Icons.chat_bubble_outline,
