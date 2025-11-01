@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/theme/text_styles.dart';
 import '../../core/models/user_profile.dart';
 import '../../core/shared/widgets/widgets.dart';
+import '../../core/routes/route_names.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -27,7 +29,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             flexibleSpace: FlexibleSpaceBar(
               title: Text('Profile', style: AppTextStyles.titleLarge),
             ),
-            actions: [IconButton(icon: const Icon(Icons.settings_outlined,color: Colors.white,), onPressed: () {})],
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.settings_outlined, color: Colors.white),
+                onPressed: () {},
+              ),
+            ],
           ),
 
           // Profile Header
@@ -166,7 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     subtitle: 'Send gifts to your favorite streamers',
                     gradient: [AppColors.pink, AppColors.magenta],
                     onTap: () {
-                      _showComingSoonDialog(context, 'Gift');
+                      context.push(RouteNames.gift);
                     },
                   ),
                   _buildMenuItem(
@@ -177,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     showBadge: _currentUser.isVipMember,
                     badgeText: 'Active',
                     onTap: () {
-                      _showComingSoonDialog(context, 'VIP Member');
+                      context.push(RouteNames.vipMember);
                     },
                   ),
                   _buildMenuItem(
@@ -209,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     showBadge: _currentUser.blocked > 0,
                     badgeText: _currentUser.blocked.toString(),
                     onTap: () {
-                      _showComingSoonDialog(context, 'Block');
+                      context.push(RouteNames.blockList);
                     },
                   ),
                 ]),

@@ -14,6 +14,9 @@ import '/presentation/screens/favorites_screen.dart';
 import '/presentation/screens/live_screen.dart';
 import '/presentation/screens/chat_screen.dart';
 import '/presentation/screens/profile_screen.dart';
+import '/presentation/screens/gift_screen.dart';
+import '/presentation/screens/vip_member_screen.dart';
+import '/presentation/screens/block_list_screen.dart';
 import '/presentation/login_screen.dart';
 
 // Use the DeepLinkService navigatorKey for navigation and deep linking
@@ -82,6 +85,27 @@ class RouteGenerator {
         name: RouteNames.login.name,
         pageBuilder: (BuildContext context, GoRouterState state) {
           return buildPageWithTransition(key: state.pageKey, child: const LoginScreen());
+        },
+      ),
+      GoRoute(
+        path: RouteNames.gift,
+        name: RouteNames.gift.name,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return buildPageWithTransition(key: state.pageKey, child: const GiftScreen());
+        },
+      ),
+      GoRoute(
+        path: RouteNames.vipMember,
+        name: RouteNames.vipMember.name,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return buildPageWithTransition(key: state.pageKey, child: const VipMemberScreen());
+        },
+      ),
+      GoRoute(
+        path: RouteNames.blockList,
+        name: RouteNames.blockList.name,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return buildPageWithTransition(key: state.pageKey, child: const BlockListScreen());
         },
       ),
       // Shell route that holds the bottom tab navigation

@@ -10,6 +10,10 @@ class RouteNames {
   static const String live = '/live';
   static const String chat = '/chat';
   static const String profile = '/profile';
+  // Feature routes
+  static const String gift = '/gift';
+  static const String vipMember = '/vip-member';
+  static const String blockList = '/block-list';
 }
 
 extension RouteNameExtension on String {
