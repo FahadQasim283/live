@@ -14,6 +14,7 @@ import '/presentation/screens/favorites_screen.dart';
 import '/presentation/screens/live_screen.dart';
 import '/presentation/screens/chat_screen.dart';
 import '/presentation/screens/profile_screen.dart';
+import '/presentation/login_screen.dart';
 
 // Use the DeepLinkService navigatorKey for navigation and deep linking
 final GlobalKey<NavigatorState> rootNavigatorKey = DeepLinkService.navigatorKey;
@@ -74,6 +75,13 @@ class RouteGenerator {
         name: RouteNames.splash.name,
         pageBuilder: (BuildContext context, GoRouterState state) {
           return buildPageWithTransition(key: state.pageKey, child: const SplashScreen());
+        },
+      ),
+      GoRoute(
+        path: RouteNames.login,
+        name: RouteNames.login.name,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return buildPageWithTransition(key: state.pageKey, child: const LoginScreen());
         },
       ),
       // Shell route that holds the bottom tab navigation

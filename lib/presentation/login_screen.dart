@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Center(
         child: AppButton(
-          onPressed: () => context.goNamed(RouteNames.home),
+          onPressed: () => context.go(RouteNames.home),
           text: ("Continue with Google"),
         ),
       ),
