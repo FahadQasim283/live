@@ -31,10 +31,15 @@ class _VipMemberScreenState extends State<VipMemberScreen> {
         ),
         centerTitle: true,
       ),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(16),
+      body: GridView.builder(
+        padding: const EdgeInsets.all(12),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: 0.8,
+        ),
         itemCount: _packages.length,
-        separatorBuilder: (context, index) => const SizedBox(height: 16),
         itemBuilder: (context, index) {
           final package = _packages[index];
           return _buildVipCard(package);
@@ -68,144 +73,120 @@ class _VipMemberScreenState extends State<VipMemberScreen> {
           end: Alignment.bottomRight,
           colors: [AppColors.surface, AppColors.surfaceLight],
         ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: gradient.first.withOpacity(0.5), width: 2),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: gradient.first.withOpacity(0.4), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: gradient.first.withOpacity(0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: gradient.first.withOpacity(0.2),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(12),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Header with image and name
-            Row(
-              children: [
-                // VIP Image/Icon
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: gradient),
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gradient.first.withOpacity(0.4),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+            // VIP Icon
+            Container(
+              width: 55,
+              height: 55,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: gradient),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: gradient.first.withOpacity(0.3),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
                   ),
-                  child: Icon(_getVipIcon(package.type), size: 40, color: Colors.white),
-                ),
-                const SizedBox(width: 16),
-                // Name and description
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(colors: gradient),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          package.name,
-                          style: AppTextStyles.titleLarge.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        package.description,
-                        style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
+              child: Icon(_getVipIcon(package.type), size: 28, color: Colors.white),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
 
-            // Amount
+            // VIP Name
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: gradient),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                package.name,
+                style: AppTextStyles.labelLarge.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Amount in INR
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               decoration: BoxDecoration(
                 color: AppColors.surfaceLight,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: gradient.first.withOpacity(0.3)),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              child: Column(
                 children: [
-                  Icon(Icons.monetization_on, color: gradient.first, size: 28),
-                  const SizedBox(width: 8),
                   Text(
-                    _formatAmount(package.amount),
-                    style: AppTextStyles.headlineMedium.copyWith(
-                      color: AppColors.textPrimary,
+                    '₹${_formatAmountINR(package.amount)}',
+                    style: AppTextStyles.titleMedium.copyWith(
+                      color: gradient.first,
                       fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    'INR',
+                    style: AppTextStyles.labelSmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontSize: 10,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-
-            // Features
-            Text(
-              'Features:',
-              style: AppTextStyles.titleSmall.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 12),
-            ...package.features.map(
-              (feature) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: gradient),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        feature,
-                        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
 
             // Add Now Button
             SizedBox(
               width: double.infinity,
-              child: AppButton(
-                text: 'Add Now',
+              height: 36,
+              child: ElevatedButton(
                 onPressed: () => _handleAddPackage(package),
-                type: AppButtonType.gradient,
-                gradientColors: gradient,
-                icon: const Icon(Icons.add_shopping_cart, color: Colors.white, size: 20),
-                isFullWidth: true,
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+                child: Ink(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: gradient),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Container(
+                    alignment: Alignment.center,
+                    child: Text(
+                      'Add Now',
+                      style: AppTextStyles.labelMedium.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
@@ -227,7 +208,7 @@ class _VipMemberScreenState extends State<VipMemberScreen> {
     }
   }
 
-  String _formatAmount(int amount) {
+  String _formatAmountINR(int amount) {
     if (amount >= 1000) {
       return '${(amount / 1000).toStringAsFixed(0)}K';
     }
@@ -239,7 +220,7 @@ class _VipMemberScreenState extends State<VipMemberScreen> {
       context,
       title: 'Purchase ${package.name}',
       message:
-          'Are you sure you want to purchase ${package.name} membership for ${_formatAmount(package.amount)}?',
+          'Are you sure you want to purchase ${package.name} membership for ₹${_formatAmountINR(package.amount)} INR?',
       type: AppAlertType.info,
       confirmText: 'Purchase',
       cancelText: 'Cancel',
