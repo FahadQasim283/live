@@ -165,9 +165,7 @@ class _VipMemberScreenState extends State<VipMemberScreen> {
                 onPressed: () => _handleAddPackage(package),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   elevation: 0,
                 ),
                 child: Ink(
