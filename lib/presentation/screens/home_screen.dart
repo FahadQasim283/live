@@ -39,26 +39,27 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
-                  child: Row(
-                    children: [
-                      Icon(Icons.emoji_events, color: AppColors.pink, size: 24),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Top Ranked Hosts',
-                        style: AppTextStyles.titleLarge.copyWith(color: AppColors.textPrimary),
-                      ),
-                    ],
-                  ),
-                ),
+                SizedBox(height: 16),
+                // Padding(
+                //   padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+                //   child: Row(
+                //     children: [
+                //       Icon(Icons.emoji_events, color: AppColors.pink, size: 24),
+                //       const SizedBox(width: 8),
+                //       Text(
+                //         'Top Ranked Hosts',
+                //         style: AppTextStyles.titleLarge.copyWith(color: AppColors.textPrimary),
+                //       ),
+                //     ],
+                //   ),
+                // ),
                 CarouselSlider.builder(
                   itemCount: _topRankedUsers.length,
                   itemBuilder: (context, index, realIndex) {
                     return _buildTopRankedCard(_topRankedUsers[index]);
                   },
                   options: CarouselOptions(
-                    height: 160,
+                    height: 140,
                     viewportFraction: 0.75,
                     enlargeCenterPage: true,
                     enableInfiniteScroll: true,
@@ -182,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
           // Rank Badge
           Positioned(
             top: 12,
-            left: 12,
+            right: 12,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
@@ -216,17 +217,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
           // Content
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              children: [
-                const SizedBox(height: 32),
-                // Profile Image
-                Row(
-                  children: [
-                    ListTile(
+          Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: ListTile(
                       leading: Container(
                         width: 50,
                         height: 50,
@@ -257,42 +254,33 @@ class _HomeScreenState extends State<HomeScreen> {
                       title: Text(
                         user.name,
                         style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
-                        textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      subtitle: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: AppColors.electricBlue.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          user.agencyCode,
-                          style: AppTextStyles.labelSmall.copyWith(
-                            color: AppColors.cyan,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 10,
-                          ),
+                      subtitle: Text(
+                        user.agencyCode,
+                        style: AppTextStyles.labelSmall.copyWith(
+                          color: AppColors.cyan,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 10,
                         ),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 3),
-                // Agency Code
-                const Spacer(),
-                // Stats Row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildStatItem(Icons.people, user.hosts.toString(), 'Hosts'),
-                    Container(width: 1, height: 24, color: AppColors.border),
-                    _buildStatItem(Icons.diamond, _formatNumber(user.diamonds), 'Diamonds'),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+              // Agency Code
+              const SizedBox(height: 8),
+              // Stats Row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildStatItem(Icons.people, user.hosts.toString(), 'Hosts'),
+                  Container(width: 1, height: 24, color: AppColors.border),
+                  _buildStatItem(Icons.diamond, _formatNumber(user.diamonds), 'Diamonds'),
+                ],
+              ),
+            ],
           ),
         ],
       ),
