@@ -54,25 +54,44 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Header
-            _buildHeader(),
-
-            // Tab Bar
-            _buildTabBar(),
-
-            // Tab Content
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [_buildLoginTab(), _buildSignupTab()],
+      body: Stack(
+        children: [
+          // Background Image with very low opacity
+          Positioned.fill(child: Container(color: AppColors.background)),
+          Positioned.fill(
+            child: Opacity(
+              opacity:0.1,
+              child: Image.asset(
+                'assets/couple.jpg',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const SizedBox();
+                },
               ),
             ),
-          ],
-        ),
+          ),
+
+          // Content
+          SafeArea(
+            child: Column(
+              children: [
+                // Header
+                _buildHeader(),
+
+                // Tab Bar
+                _buildTabBar(),
+
+                // Tab Content
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: [_buildLoginTab(), _buildSignupTab()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -98,7 +117,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 ),
               ],
             ),
-            
           ),
           const SizedBox(height: 16),
           Text(
