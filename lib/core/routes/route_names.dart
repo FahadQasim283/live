@@ -16,6 +16,7 @@ class RouteNames {
   static const String blockList = '/block-list';
   static const String termsConditions = '/terms-conditions';
   static const String privacyPolicy = '/privacy-policy';
+  static const String roomCall = '/room-call';
 }
 
 extension RouteNameExtension on String {

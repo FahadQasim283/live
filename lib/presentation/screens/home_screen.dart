@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/theme/text_styles.dart';
 import '../../core/models/top_ranked_user.dart';
 import '../../core/models/live_streamer.dart';
+import '../../core/routes/route_names.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -319,6 +321,10 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () {
         // Navigate to stream
+        context.push(
+          RouteNames.roomCall,
+          extra: {'roomName': streamer.name, 'hostName': streamer.name},
+        );
       },
       child: Container(
         decoration: BoxDecoration(

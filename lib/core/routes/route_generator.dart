@@ -19,6 +19,7 @@ import '/presentation/screens/vip_member_screen.dart';
 import '/presentation/screens/block_list_screen.dart';
 import '/presentation/screens/terms_conditions_screen.dart';
 import '/presentation/screens/privacy_policy_screen.dart';
+import '/presentation/screens/room_call_screen.dart';
 import '/presentation/login_screen.dart';
 
 // Use the DeepLinkService navigatorKey for navigation and deep linking
@@ -122,6 +123,20 @@ class RouteGenerator {
         name: RouteNames.privacyPolicy.name,
         pageBuilder: (BuildContext context, GoRouterState state) {
           return buildPageWithTransition(key: state.pageKey, child: const PrivacyPolicyScreen());
+        },
+      ),
+      GoRoute(
+        path: RouteNames.roomCall,
+        name: RouteNames.roomCall.name,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return buildPageWithTransition(
+            key: state.pageKey,
+            child: RoomCallScreen(
+              roomName: extra?['roomName'] ?? 'Live Room',
+              hostName: extra?['hostName'] ?? 'Unknown Host',
+            ),
+          );
         },
       ),
       // Shell route that holds the bottom tab navigation
