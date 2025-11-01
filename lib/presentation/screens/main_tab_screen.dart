@@ -63,7 +63,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
       backgroundColor: AppColors.background,
       body: widget.child,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         shape: CircleBorder(),
         onPressed: () {},
