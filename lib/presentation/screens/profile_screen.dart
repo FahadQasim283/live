@@ -221,6 +221,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ]),
                 const SizedBox(height: 16),
+                _buildMenuSection('Legal', [
+                  _buildMenuItem(
+                    icon: Icons.description_outlined,
+                    title: 'Terms & Conditions',
+                    subtitle: 'Read our terms of service',
+                    gradient: [AppColors.cyan, AppColors.electricBlue],
+                    onTap: () {
+                      context.push(RouteNames.termsConditions);
+                    },
+                  ),
+                  _buildMenuItem(
+                    icon: Icons.privacy_tip_outlined,
+                    title: 'Privacy Policy',
+                    subtitle: 'How we protect your data',
+                    gradient: [AppColors.electricBlue, AppColors.cyan],
+                    onTap: () {
+                      context.push(RouteNames.privacyPolicy);
+                    },
+                  ),
+                ]),
+                const SizedBox(height: 16),
                 _buildMenuSection('Danger Zone', [
                   _buildMenuItem(
                     icon: Icons.logout,

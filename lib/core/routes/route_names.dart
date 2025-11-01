@@ -14,6 +14,8 @@ class RouteNames {
   static const String gift = '/gift';
   static const String vipMember = '/vip-member';
   static const String blockList = '/block-list';
+  static const String termsConditions = '/terms-conditions';
+  static const String privacyPolicy = '/privacy-policy';
 }
 
 extension RouteNameExtension on String {
