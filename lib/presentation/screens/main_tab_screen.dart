@@ -9,8 +9,6 @@ import 'chat_screen.dart';
 import 'profile_screen.dart';
 import '/core/routes/route_names.dart';
 
-/// MainTabScreen acts as the shell for tab navigation. It receives the active
-/// route child from GoRouter's ShellRoute and displays the convex bottom bar.
 class MainTabScreen extends StatefulWidget {
   final Widget child;
   const MainTabScreen({super.key, required this.child});
@@ -27,11 +25,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
     RouteNames.chat,
     RouteNames.profile,
   ];
-
   int _selectedIndex = 0;
-
-  // We compute the active tab from the incoming shell child in build()
-
   void _onTap(int index) {
     if (index < 0 || index >= _routes.length) return;
     final path = _routes[index];
@@ -43,8 +37,6 @@ class _MainTabScreenState extends State<MainTabScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine active index from the shell child type so external navigation
-    // (deep links / direct go calls) update the selected tab correctly.
     int activeIndex = _selectedIndex;
     final child = widget.child;
     if (child is HomeScreen) {

@@ -175,10 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
           colors: [AppColors.surface, AppColors.surfaceLight],
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: rankColor.withOpacity(0.5), width: 2),
-        boxShadow: [
-          BoxShadow(color: rankColor.withOpacity(0.3), blurRadius: 12, offset: const Offset(0, 4)),
-        ],
+        border: Border.all(color: rankColor.withOpacity(0.1), width: .5),
       ),
       child: Stack(
         children: [
@@ -227,59 +224,63 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 const SizedBox(height: 32),
                 // Profile Image
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: rankColor, width: 2.5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: rankColor.withOpacity(0.3),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
+                Row(
+                  children: [
+                    ListTile(
+                      leading: Container(
+                        width: 50,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: rankColor, width: 2.5),
+                          boxShadow: [
+                            BoxShadow(
+                              color: rankColor.withOpacity(0.3),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.network(
+                            user.profileImage,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: AppColors.surfaceLight,
+                                child: const Icon(Icons.person, size: 28),
+                              );
+                            },
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.network(
-                      user.profileImage,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: AppColors.surfaceLight,
-                          child: const Icon(Icons.person, size: 28),
-                        );
-                      },
+                      title: Text(
+                        user.name,
+                        style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: AppColors.electricBlue.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          user.agencyCode,
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: AppColors.cyan,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // Name
-                Text(
-                  user.name,
-                  style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  ],
                 ),
                 const SizedBox(height: 3),
                 // Agency Code
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.electricBlue.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    user.agencyCode,
-                    style: AppTextStyles.labelSmall.copyWith(
-                      color: AppColors.cyan,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 10,
-                    ),
-                  ),
-                ),
                 const Spacer(),
                 // Stats Row
                 Row(
