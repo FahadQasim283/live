@@ -8,6 +8,12 @@ import 'route_config.dart';
 import 'route_names.dart';
 import '/presentation/splash_screen.dart';
 import '/core/shared/widgets/page_transition_widget.dart';
+import '/presentation/screens/main_tab_screen.dart';
+import '/presentation/screens/home_screen.dart';
+import '/presentation/screens/favorites_screen.dart';
+import '/presentation/screens/live_screen.dart';
+import '/presentation/screens/chat_screen.dart';
+import '/presentation/screens/profile_screen.dart';
 
 // Use the DeepLinkService navigatorKey for navigation and deep linking
 final GlobalKey<NavigatorState> rootNavigatorKey = DeepLinkService.navigatorKey;
@@ -69,6 +75,42 @@ class RouteGenerator {
         pageBuilder: (BuildContext context, GoRouterState state) {
           return buildPageWithTransition(key: state.pageKey, child: const SplashScreen());
         },
+      ),
+      // Shell route that holds the bottom tab navigation
+      ShellRoute(
+        builder: (context, state, child) => MainTabScreen(child: child),
+        routes: [
+          GoRoute(
+            path: RouteNames.home,
+            name: RouteNames.home.name,
+            pageBuilder: (context, state) =>
+                buildPageWithTransition(key: state.pageKey, child: const HomeScreen()),
+          ),
+          GoRoute(
+            path: RouteNames.favorites,
+            name: RouteNames.favorites.name,
+            pageBuilder: (context, state) =>
+                buildPageWithTransition(key: state.pageKey, child: const FavoritesScreen()),
+          ),
+          GoRoute(
+            path: RouteNames.live,
+            name: RouteNames.live.name,
+            pageBuilder: (context, state) =>
+                buildPageWithTransition(key: state.pageKey, child: const LiveScreen()),
+          ),
+          GoRoute(
+            path: RouteNames.chat,
+            name: RouteNames.chat.name,
+            pageBuilder: (context, state) =>
+                buildPageWithTransition(key: state.pageKey, child: const ChatScreen()),
+          ),
+          GoRoute(
+            path: RouteNames.profile,
+            name: RouteNames.profile.name,
+            pageBuilder: (context, state) =>
+                buildPageWithTransition(key: state.pageKey, child: const ProfileScreen()),
+          ),
+        ],
       ),
     ],
 

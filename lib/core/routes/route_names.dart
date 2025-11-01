@@ -3,6 +3,13 @@ class RouteNames {
   static const String root = '/';
   static const String splash = '/splash';
   static const String login = '/login';
+  // Main tab routes
+  static const String mainTab = '/app';
+  static const String home = '/home';
+  static const String favorites = '/favorites';
+  static const String live = '/live';
+  static const String chat = '/chat';
+  static const String profile = '/profile';
 }
 
 extension RouteNameExtension on String {
