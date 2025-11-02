@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:go_router/go_router.dart';
+import '../core/constants/app_images.dart';
 import '/core/routes/route_names.dart';
 import '/core/constants/app_colors.dart';
 
@@ -71,7 +72,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             // Background Image
             Positioned.fill(
               child: Image.asset(
-                'assets/couple.jpg',
+                AppImages.couple,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return const SizedBox();

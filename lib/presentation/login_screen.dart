@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:live/core/constants/app_images.dart';
-import '../core/constants/app_colors.dart';
-import '../core/theme/text_styles.dart';
-import '../core/shared/widgets/widgets.dart';
-import '../core/routes/route_names.dart';
+import '/core/constants/app_images.dart';
+import '/core/constants/app_colors.dart';
+import '/core/theme/text_styles.dart';
+import '/core/shared/widgets/widgets.dart';
+import '/core/routes/route_names.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -60,9 +60,9 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           Positioned.fill(child: Container(color: AppColors.background)),
           Positioned.fill(
             child: Opacity(
-              opacity:0.1,
+              opacity: 0.1,
               child: Image.asset(
-                'assets/couple.jpg',
+                AppImages.couple,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return const SizedBox();
